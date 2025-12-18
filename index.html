@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DELEGATE EVALUATION SYSTEM v1.0</title>
+    <!-- Roboto Mono - Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Main Content Area -->
+        <main class="main-panel">
+            <!-- Left: Character Display -->
+            <section class="character-panel">
+                <div class="character-frame">
+                    <img id="subject-image" src="imgs/subject.png" alt="Subject" />
+                </div>
+                <div class="character-label">SUBJECT [YOU]</div>
+            </section>
+
+            <!-- Center/Right: Content Area -->
+            <section class="content-panel">
+                <div class="system-header">
+                </div>
+                <!-- Intro Screen -->
+                <div id="screen-intro" class="screen active">
+                    <h1>"What type of delegate are you?"</h1>
+                    <div class="intro-text">
+                        <p class="subtext">This evaluation will determine your governance archetype and issue your corresponding system avatar.
+                            Answer honestly. The system knows.
+                        </p>
+                        <pre class="ascii-title">
+                            ╔════════════════════════════════════════╗
+                            ║   DELEGATE EVALUATION SYSTEM v1.0      ║
+                            ║   ─────────────────────────────────    ║
+                            ║   CLASSIFICATION: GOVERNANCE           ║
+                            ║   STATUS: AWAITING INPUT               ║
+                            ╚════════════════════════════════════════╝
+                        </pre>
+                    </div>
+                    <button class="terminal-btn" id="btn-start">[ BEGIN EVALUATION ]</button>
+                </div>
+
+                <!-- Quiz Screen -->
+                <div id="screen-quiz" class="screen">
+                    <div class="question-header">
+                        <span class="question-counter">QUERY <span id="current-q">1</span>/<span id="total-q">7</span></span>
+                    </div>
+                    <div class="question-box">
+                        <p id="question-text" class="question-text"></p>
+                    </div>
+                    <div id="answers-container" class="answers-container">
+                        <!-- Answers injected by JS -->
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Result Screen -->
+                <div id="screen-result" class="screen">
+                    <div class="result-header">
+                        <pre class="result-title">
+╔════════════════════════════════════════╗
+║   EVALUATION COMPLETE                  ║
+║   ARCHETYPE IDENTIFIED                 ║
+╚════════════════════════════════════════╝
+                        </pre>
+                    </div>
+                    <div class="result-content">
+                        <div class="archetype-label">YOU ARE:</div>
+                        <h2 id="archetype-name" class="archetype-name"></h2>
+                        <p id="archetype-desc" class="archetype-desc"></p>
+                    </div>
+                    <div class="cat-reveal">
+                        <div class="cat-label">SYSTEM-ISSUED AVATAR</div>
+                        <div class="cat-frame">
+                            <img id="cat-image" src="" alt="Delegate Cat Avatar" />
+                        </div>
+                        <div class="cat-reveal-buttons">
+                            <button id="btn-download" class="terminal-btn">[ DOWNLOAD AVATAR.PNG ]</button>
+                            <button class="terminal-btn secondary" id="btn-restart">[ RESTART EVALUATION ]</button>
+                        </div>
+
+                    </div>
+                   
+                </div>
+            </section>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-label">STATUS</div>
+                <div id="status-text" class="sidebar-value">IDLE</div>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-label">PROGRESS</div>
+                <div id="sidebar-progress" class="sidebar-value">0%</div>
+            </div>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-section">
+                <div class="sidebar-label">ARCHETYPES</div>
+                <ul class="archetype-list">
+                    <li>STRATEGIST</li>
+                    <li>ACTIVIST</li>
+                    <li>LURKER</li>
+                    <li>INSTITUTIONAL</li>
+                    <li>EXPERIMENTALIST</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Status Bar -->
+    <footer class="status-bar">
+        <span class="status-item">SYS: DELEGATE_EVAL_v1.0</span>
+        <span class="status-item">MEM: 640K</span>
+        <span class="status-item" id="datetime"></span>
+    </footer>
+
+    <script src="pixel-art.js"></script>
+    <script src="questions.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
+
